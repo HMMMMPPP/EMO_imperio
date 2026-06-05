@@ -1,0 +1,57 @@
+# =============================================================================
+# emo-imperio-landing — Docker Compose (Coolify v4 production deployment)
+# Client:  Emotion (sacc.com.mx)
+# Domain:  emotion.imperio.arellanoglobal.org
+# Port:    3006 (internal; Traefik routes HTTPS -> container:3006)
+# Stateless: no volumes, no DB driver — n8n handles NocoDB + Postmark.
+#
+# COOLIFY USAGE:
+#   Resource type: Docker Compose
+#   Compose file:  docker-compose.coolify.yml
+#   Secrets:       N8N_WEBHOOK_SECRET — inject via Coolify Secrets Manager
+#   Plain env:     PORT, NODE_ENV, N8N_WEBHOOK_URL, ALLOWED_ORIGIN
+# =============================================================================
+
+version: "3.8"
+
+services:
+  emo-imperio-landing:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: emo-imperio-landing
+
+    environment:
+      NODE_ENV: production
+      PORT: 3006
+      N8N_WEBHOOK_URL: ${N8N_WEBHOOK_URL}
+      N8N_WEBHOOK_SECRET: ${N8N_WEBHOOK_SECRET}
+      ALLOWED_ORIGIN: ${ALLOWED_ORIGIN:-https://emotion.imperio.arellanoglobal.org}
+
+    networks:
+      - traefik-public
+
+    restart: unless-stopped
+
+    healthcheck:
+      test: ["CMD", "node", "-e", "require('http').get('http://localhost:3006/api/health', (r) => process.exit(r.statusCode === 200 ? 0 : 1)).on('error', () => process.exit(1))"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 20s
+
+    mem_limit: 128m
+    cpus: '0.20'
+
+    labels:
+      # Set loadbalancer.server.port ONLY — Coolify injects its own router name.
+      - "traefik.enable=true"
+      - "traefik.http.services.emo-imperio-landing.loadbalancer.server.port=3006"
+      - "traefik.http.routers.emo-imperio-landing.rule=Host(`emotion.imperio.arellanoglobal.org`)"
+      - "traefik.http.routers.emo-imperio-landing.entrypoints=https"
+      - "traefik.http.routers.emo-imperio-landing.tls=true"
+      - "traefik.http.routers.emo-imperio-landing.tls.certresolver=letsencrypt"
+
+networks:
+  traefik-public:
+    external: true

@@ -1,0 +1,216 @@
+{
+  "name": "EMO_imperio_subscribe",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "emo-imperio-subscribe",
+        "responseMode": "lastNode",
+        "authentication": "headerAuth",
+        "options": {}
+      },
+      "id": "node-webhook",
+      "name": "Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        220,
+        300
+      ],
+      "webhookId": "emo-imperio-subscribe-wh",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "v2yQs34HpSwcC1LC",
+          "name": "AG - Imperio Webhook Token"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const req = $input.first().json;\nconst body = req.body || {};\nconst email = String(body.email || '').trim().toLowerCase();\nif (!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]{2,}$/.test(email)) { throw new Error('invalid email'); }\nif (body.consent !== true) { throw new Error('consent required'); }\nconst submitted_at = body.submitted_at || new Date().toISOString();\nconst purge = new Date(submitted_at); purge.setMonth(purge.getMonth() + 24);\nconst email_html = \"<!DOCTYPE html>\\n<html lang=\\\"es\\\" xmlns:v=\\\"urn:schemas-microsoft-com:vml\\\" xmlns:o=\\\"urn:schemas-microsoft-com:office:office\\\">\\n<head>\\n  <meta charset=\\\"utf-8\\\" />\\n  <meta name=\\\"viewport\\\" content=\\\"width=device-width, initial-scale=1.0\\\" />\\n  <meta http-equiv=\\\"Content-Type\\\" content=\\\"text/html; charset=UTF-8\\\" />\\n  <meta name=\\\"x-apple-disable-message-reformatting\\\" />\\n  <title>Material · Imperio de Llantas en TikTok</title>\\n  <!--[if mso]><style>* { font-family: Arial, sans-serif !important; }</style><![endif]-->\\n</head>\\n<body style=\\\"margin:0; padding:0; background-color:#0B0B0C; -webkit-text-size-adjust:100%; -ms-text-size-adjust:100%;\\\">\\n\\n  <!-- Preheader (hidden preview text) -->\\n  <div style=\\\"display:none; max-height:0; overflow:hidden; opacity:0; color:#0B0B0C; font-size:1px; line-height:1px;\\\">\\n    Tu acceso ultra exclusivo al material de la conferencia ya está aquí. Videos, materiales y contenido especial.\\n    &#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;\\n  </div>\\n\\n  <table role=\\\"presentation\\\" width=\\\"100%\\\" cellpadding=\\\"0\\\" cellspacing=\\\"0\\\" border=\\\"0\\\" style=\\\"background-color:#0B0B0C;\\\">\\n    <tr>\\n      <td align=\\\"center\\\" style=\\\"padding:26px 12px 40px;\\\">\\n\\n        <table role=\\\"presentation\\\" width=\\\"600\\\" cellpadding=\\\"0\\\" cellspacing=\\\"0\\\" border=\\\"0\\\" style=\\\"width:600px; max-width:600px; background-color:#141416; border:1px solid #26282C; border-radius:16px; overflow:hidden;\\\">\\n\\n          <!-- Header band -->\\n          <tr>\\n            <td align=\\\"center\\\" style=\\\"background-color:#0E0E10; padding:26px 24px 22px; border-bottom:4px solid #DF4801;\\\">\\n              <img src=\\\"https://ag-public-assets.b-cdn.net/emotion/emotion-logo.png\\\" width=\\\"52\\\" height=\\\"52\\\" alt=\\\"Emotion\\\" style=\\\"display:block; border-radius:10px; margin:0 auto 10px;\\\" />\\n              <div style=\\\"font-family:Arial,Helvetica,sans-serif; font-weight:bold; font-size:15px; letter-spacing:3px; color:#F6F5F4;\\\">EMOTION</div>\\n              <div style=\\\"font-family:Arial,Helvetica,sans-serif; font-size:11px; font-style:italic; color:#8A8F98; margin-top:3px;\\\">más que llantas y aros…</div>\\n              <div style=\\\"font-family:Arial,Helvetica,sans-serif; font-weight:bold; font-size:11px; letter-spacing:2px; color:#FF8533; margin-top:14px; text-transform:uppercase;\\\">Imperio de Llantas en TikTok</div>\\n            </td>\\n          </tr>\\n\\n          <!-- Hero -->\\n          <tr>\\n            <td style=\\\"padding:34px 34px 6px;\\\">\\n              <h1 style=\\\"margin:0 0 6px; font-family:Arial Black,Arial,Helvetica,sans-serif; font-weight:900; font-size:27px; line-height:1.15; color:#FFFFFF; text-transform:uppercase; letter-spacing:.5px;\\\">\\n                Acceso <span style=\\\"color:#FF6A00;\\\">desbloqueado</span> &#128275;\\n              </h1>\\n              <p style=\\\"margin:14px 0 0; font-family:Arial,Helvetica,sans-serif; font-size:16px; line-height:1.65; color:#C7C9CE;\\\">\\n                Gracias por registrarte. Aquí tienes tu <strong style=\\\"color:#FFFFFF;\\\">acceso ultra exclusivo</strong>\\n                al material de la conferencia <strong style=\\\"color:#FF8533;\\\">«Imperio de Llantas en TikTok»</strong>:\\n                videos, materiales y contenido especial para convertir contenido en\\n                <strong style=\\\"color:#FFFFFF;\\\">ventas reales</strong> dentro del negocio llantero.\\n              </p>\\n            </td>\\n          </tr>\\n\\n          <!-- Bulletproof CTA button -->\\n          <tr>\\n            <td align=\\\"center\\\" style=\\\"padding:28px 34px 8px;\\\">\\n              <!--[if mso]>\\n              <v:roundrect xmlns:v=\\\"urn:schemas-microsoft-com:vml\\\" xmlns:w=\\\"urn:schemas-microsoft-com:office:word\\\" href=\\\"https://drive.google.com/drive/folders/1w24zVndZF4kxqtAENffG_W72PJevYOrZ\\\" style=\\\"height:52px;v-text-anchor:middle;width:360px;\\\" arcsize=\\\"14%\\\" stroke=\\\"f\\\" fillcolor=\\\"#DF4801\\\">\\n                <w:anchorlock/>\\n                <center style=\\\"color:#120A04;font-family:Arial,sans-serif;font-size:16px;font-weight:bold;letter-spacing:1px;\\\">VER EL MATERIAL EN GOOGLE DRIVE &#8594;</center>\\n              </v:roundrect>\\n              <![endif]-->\\n              <!--[if !mso]><!-- -->\\n              <table role=\\\"presentation\\\" cellpadding=\\\"0\\\" cellspacing=\\\"0\\\" border=\\\"0\\\">\\n                <tr>\\n                  <td align=\\\"center\\\" bgcolor=\\\"#DF4801\\\" style=\\\"border-radius:10px; background:linear-gradient(135deg,#FF8533 0%,#DF4801 70%); box-shadow:0 8px 22px rgba(223,72,1,.4);\\\">\\n                    <a href=\\\"https://drive.google.com/drive/folders/1w24zVndZF4kxqtAENffG_W72PJevYOrZ\\\" target=\\\"_blank\\\"\\n                       style=\\\"display:inline-block; padding:17px 38px; font-family:Arial,Helvetica,sans-serif; font-size:16px; font-weight:bold; letter-spacing:1px; color:#120A04; text-decoration:none; text-transform:uppercase;\\\">\\n                      Ver el material en Google Drive &#8594;\\n                    </a>\\n                  </td>\\n                </tr>\\n              </table>\\n              <!--<![endif]-->\\n            </td>\\n          </tr>\\n\\n          <!-- Fallback link -->\\n          <tr>\\n            <td style=\\\"padding:6px 34px 18px;\\\">\\n              <p style=\\\"margin:0; font-family:Arial,Helvetica,sans-serif; font-size:13px; line-height:1.6; color:#8A8F98;\\\">\\n                ¿El botón no abre? Copia y pega este enlace en tu navegador:<br />\\n                <a href=\\\"https://drive.google.com/drive/folders/1w24zVndZF4kxqtAENffG_W72PJevYOrZ\\\" target=\\\"_blank\\\" style=\\\"color:#FF8533; word-break:break-all;\\\">https://drive.google.com/drive/folders/1w24zVndZF4kxqtAENffG_W72PJevYOrZ</a>\\n              </p>\\n            </td>\\n          </tr>\\n\\n          <!-- Spam hint -->\\n          <tr>\\n            <td style=\\\"padding:0 34px 30px;\\\">\\n              <table role=\\\"presentation\\\" width=\\\"100%\\\" cellpadding=\\\"0\\\" cellspacing=\\\"0\\\" border=\\\"0\\\" style=\\\"background-color:#1C1D20; border:1px solid #26282C; border-radius:10px;\\\">\\n                <tr>\\n                  <td style=\\\"padding:14px 18px;\\\">\\n                    <p style=\\\"margin:0; font-family:Arial,Helvetica,sans-serif; font-size:13px; line-height:1.55; color:#A9ADB4;\\\">\\n                      &#128161; <strong style=\\\"color:#F6F5F4;\\\">Tip:</strong> agrega <strong style=\\\"color:#F6F5F4;\\\">notifications@arellanoglobal.org</strong> a tus contactos para no perderte nada. Si no lo ves, revisa <strong style=\\\"color:#F6F5F4;\\\">Spam</strong> o <strong style=\\\"color:#F6F5F4;\\\">Promociones</strong>.\\n                    </p>\\n                  </td>\\n                </tr>\\n              </table>\\n            </td>\\n          </tr>\\n\\n          <!-- Footer -->\\n          <tr>\\n            <td style=\\\"padding:24px 34px; background-color:#0E0E10; border-top:1px solid #26282C;\\\">\\n              <p style=\\\"margin:0 0 10px; font-family:Arial,Helvetica,sans-serif; font-size:12px; line-height:1.6; color:#8A8F98; text-align:center;\\\">\\n                Una experiencia desarrollada por\\n                <a href=\\\"https://arellanoglobal.org\\\" target=\\\"_blank\\\" style=\\\"color:#FF8533; text-decoration:none;\\\">Arellano Global</a>\\n              </p>\\n              <p style=\\\"margin:0; font-family:Arial,Helvetica,sans-serif; font-size:11px; line-height:1.6; color:#6B7079; text-align:center;\\\">\\n                Recibes este correo porque solicitaste el material de la conferencia de Emotion. Para darte de baja o ejercer tus\\n                derechos de privacidad, escribe a <a href=\\\"mailto:privacidad@arellanoglobal.org\\\" style=\\\"color:#8A8F98;\\\">privacidad@arellanoglobal.org</a>.\\n              </p>\\n            </td>\\n          </tr>\\n\\n        </table>\\n\\n      </td>\\n    </tr>\\n  </table>\\n</body>\\n</html>\\n\";\nreturn [{ json: {\n  email,\n  consent: true,\n  consent_version: body.consent_version || '',\n  consent_text_hash: body.consent_text_hash || '',\n  source: body.source || 'emo-imperio-landing',\n  phone: body.phone || '',\n  expectativas: body.expectativas || '',\n  producto_dificultad: body.producto_dificultad || '',\n  aportar_conocimiento: body.aportar_conocimiento || '',\n  submitted_at,\n  purge_due_at: purge.toISOString(),\n  email_subject: \"Tu material de la conferencia «Imperio de Llantas en TikTok» 🚀\",\n  email_from: \"Emotion - Imperio de Llantas en TikTok <notifications@arellanoglobal.org>\",\n  email_html\n}}];"
+      },
+      "id": "node-verify",
+      "name": "Verify & Build",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        460,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://data.staging.arellanoglobal.cloud/api/v2/tables/m1nt1jn34tg20cy/records",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ email: $json.email, consent: $json.consent, consent_version: $json.consent_version, consent_text_hash: $json.consent_text_hash, source: $json.source, phone: $json.phone, expectativas: $json.expectativas, producto_dificultad: $json.producto_dificultad, aportar_conocimiento: $json.aportar_conocimiento, submitted_at: $json.submitted_at, purge_due_at: $json.purge_due_at, status: 'pending' }) }}",
+        "options": {
+          "timeout": 15000
+        }
+      },
+      "id": "node-noco-insert",
+      "name": "NocoDB Insert Lead",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        700,
+        300
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "tHiIoTdcvg3y2XiS",
+          "name": "IDS_credentials_nocodb"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.postmarkapp.com/email",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "name": "Accept",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ From: $('Verify & Build').first().json.email_from, To: $('Verify & Build').first().json.email, Subject: $('Verify & Build').first().json.email_subject, HtmlBody: $('Verify & Build').first().json.email_html, ReplyTo: 'notifications@arellanoglobal.org', MessageStream: 'outbound' }) }}",
+        "options": {
+          "timeout": 15000
+        }
+      },
+      "id": "node-postmark",
+      "name": "Postmark Send",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        940,
+        300
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "7753ismKKwqOmgtv",
+          "name": "AG - Postmark (Arellano Global)"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "PATCH",
+        "url": "https://data.staging.arellanoglobal.cloud/api/v2/tables/m1nt1jn34tg20cy/records",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify([{ Id: $('NocoDB Insert Lead').first().json.Id, status: 'sent', material_sent_at: $now.toISO(), message_id: $json.MessageID }]) }}",
+        "options": {
+          "timeout": 15000
+        }
+      },
+      "id": "node-noco-update",
+      "name": "NocoDB Mark Sent",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1180,
+        300
+      ],
+      "onError": "continueRegularOutput",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "tHiIoTdcvg3y2XiS",
+          "name": "IDS_credentials_nocodb"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "return [{ json: { status: 'subscribed' } }];"
+      },
+      "id": "node-respond",
+      "name": "Respond",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1420,
+        300
+      ]
+    }
+  ],
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Verify & Build",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Verify & Build": {
+      "main": [
+        [
+          {
+            "node": "NocoDB Insert Lead",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "NocoDB Insert Lead": {
+      "main": [
+        [
+          {
+            "node": "Postmark Send",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Postmark Send": {
+      "main": [
+        [
+          {
+            "node": "NocoDB Mark Sent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "NocoDB Mark Sent": {
+      "main": [
+        [
+          {
+            "node": "Respond",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveManualExecutions": true,
+    "saveDataErrorExecution": "all",
+    "saveDataSuccessExecution": "all"
+  }
+}

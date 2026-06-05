@@ -1,0 +1,20 @@
+{
+  "name": "emo-imperio-landing",
+  "version": "1.0.0",
+  "description": "Emotion Imperio de Llantas en TikTok — static landing page + email subscribe API -> n8n",
+  "private": true,
+  "engines": {
+    "node": ">=20.0.0",
+    "npm": ">=10.0.0"
+  },
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node --watch server/index.js"
+  },
+  "dependencies": {
+    "cors": "2.8.5",
+    "express": "4.21.2",
+    "express-rate-limit": "7.5.0",
+    "helmet": "7.1.0"
+  }
+}
